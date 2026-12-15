@@ -1,0 +1,29 @@
+[Unit]
+Description=Gem and Tom invitation RSVP API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=invitation
+Group=invitation
+WorkingDirectory=/opt/invitation-api
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=BIND_HOST=127.0.0.1
+Environment=SERVE_STATIC=false
+Environment=DB_PATH=/var/lib/invitation-api/rsvps.sqlite
+EnvironmentFile=/etc/invitation-api/invitation-api.env
+ExecStart=/usr/bin/node /opt/invitation-api/server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/invitation-api
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

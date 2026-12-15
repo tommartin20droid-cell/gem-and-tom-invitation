@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+CONFIG_FILE="$HOME/.config/invitation-api/env"
+if [ -f "$CONFIG_FILE" ]; then
+  set -a
+  . "$CONFIG_FILE"
+  set +a
+fi
+export NODE_ENV=production
+export PORT=3000
+export BIND_HOST=127.0.0.1
+export SERVE_STATIC=false
+export DB_PATH="$HOME/invitation-api/data/rsvps.sqlite"
+exec "$HOME/.local/node/bin/node" "$HOME/invitation-api/server.js"

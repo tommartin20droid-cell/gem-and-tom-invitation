@@ -1,0 +1,8 @@
+data/rsvps.json
+data/rsvps.json.tmp
+data/rsvps.json.migrated
+data/rsvps.sqlite
+data/rsvps.sqlite-shm
+data/rsvps.sqlite-wal
+.env
+.DS_Store
