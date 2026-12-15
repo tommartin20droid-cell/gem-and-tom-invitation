@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#344a38">
+  <meta name="description" content="Join Gem and Tom in Tuscany to celebrate twenty years of love and their wedding vow renewal on Saturday 28th August 2027.">
+  <title>Gem & Tom — Tuscany, 28 August 2027</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/tuscan-garden.webp" as="image">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="event-details.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#rsvp">Skip to RSVP</a>
+  <header class="site-header" aria-label="Invitation navigation">
+    <a class="monogram" href="#top" aria-label="Gem and Tom, back to top">G<span>&</span>T</a>
+    <nav>
+      <a href="#details">Details</a>
+      <a href="#travel">Travel</a>
+      <a href="#itinerary">Itinerary</a>
+      <a class="nav-rsvp" href="#rsvp">RSVP</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" role="img" aria-label="An illustrated Tuscan villa among cypress trees and rolling hills"></div>
+      <div class="hero-branch hero-branch-left" aria-hidden="true"></div>
+      <div class="hero-branch hero-branch-right" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Together with our favourite people</p>
+        <h1 id="hero-title">Gem <span>&</span> Tom</h1>
+        <div class="heart-rule" aria-hidden="true"><span></span>♡<span></span></div>
+        <p class="hero-tagline">20 years of us,<br>a lifetime to go…</p>
+        <p class="hero-invitation">We invite you to celebrate our vow renewal<br>in the beautiful Tuscan countryside.</p>
+        <div class="hero-date">
+          <span>Saturday</span>
+          <strong>28 · 08 · 2027</strong>
+          <span>San Giovanni Valdarno · Italy</span>
+        </div>
+        <a class="button button-primary" href="#rsvp">Reply to our invitation</a>
+        <a class="scroll-cue" href="#our-story" aria-label="Read our invitation">Scroll to celebrate with us <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="story section" id="our-story">
+      <div class="section-inner story-inner">
+        <p class="eyebrow">La dolce vita · The sweet life</p>
+        <h2>Twenty years of love.<br>A lifetime of adventures to come.</h2>
+        <div class="story-columns">
+          <p>Twenty years of love, laughter, adventures and memories. We want to celebrate not only our journey together, but life itself, surrounded by the friends and family who mean the most to us.</p>
+          <p>Join us for a day filled with love, sunshine, delicious food, flowing drinks, music, dancing and making unforgettable memories together. Here’s to the last 20 years, the next 20 years and everything in between.</p>
+        </div>
+        <p class="signature">With all our love, <span>Gem & Tom</span></p>
+      </div>
+    </section>
+
+    <section class="details section" id="details" aria-labelledby="details-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">When & where</p>
+          <h2 id="details-title">A day in Tuscany</h2>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card date-card">
+            <span class="card-number" aria-hidden="true">28</span>
+            <h3>Saturday<br>August 2027</h3>
+            <p>10am until 10pm</p>
+            <p class="small">Please arrive in good time. Detailed timings will follow in the itinerary.</p>
+          </article>
+          <article class="detail-card venue-card">
+            <p class="eyebrow">The celebration</p>
+            <h3 id="venue-name">Agriturismo Valleverde</h3>
+            <address id="venue-address">
+              Agriturismo Valleverde<br>
+              Via Montecarlo, 15/A<br>
+              52027 San Giovanni Valdarno AR<br>
+              Tuscany, Italy
+            </address>
+            <p class="small" id="venue-note"></p>
+            <div class="venue-actions">
+              <a class="text-link" id="map-link" href="https://www.google.com/maps/search/?api=1&query=Agriturismo+Valleverde%2C+Via+Montecarlo+15%2FA%2C+52027+San+Giovanni+Valdarno+AR%2C+Italy" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a>
+              <a class="text-link" id="venue-website" href="https://www.agriturismovalleverde.com/" target="_blank" rel="noopener">Visit venue website <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="venue-gallery section" id="venue-gallery" aria-labelledby="gallery-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Agriturismo Valleverde</p>
+          <h2 id="gallery-title">Our Tuscan home for the day</h2>
+          <p>A country villa surrounded by woodland and vineyards, with gardens, welcoming communal spaces and plenty of room to celebrate together.</p>
+        </div>
+        <div class="photo-gallery" id="photo-gallery"></div>
+        <a class="photo-credit" id="photo-credit" href="https://www.agriturismovalleverde.com/gallery/" target="_blank" rel="noopener">Photographs courtesy of Agriturismo Valleverde’s official website <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="travel section" id="travel" aria-labelledby="travel-title">
+      <div class="section-inner">
+        <div class="section-heading light-heading">
+          <p class="eyebrow">Getting there</p>
+          <h2 id="travel-title">From the North to Tuscany</h2>
+          <p id="travel-intro"></p>
+        </div>
+        <div class="travel-grid" id="travel-cards"></div>
+        <div class="travel-note">
+          <strong>A note before booking</strong>
+          <p id="travel-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="itinerary section" id="itinerary" aria-labelledby="itinerary-title">
+      <div class="section-inner itinerary-inner">
+        <div class="section-heading">
+          <p class="eyebrow">The celebration</p>
+          <h2 id="itinerary-title">Our day together</h2>
+          <p>A first glimpse at the shape of the day. We will keep this page updated as our plans unfold.</p>
+        </div>
+        <div class="timeline" id="itinerary-list"></div>
+        <p class="itinerary-note" id="itinerary-note"></p>
+      </div>
+    </section>
+
+    <section class="rsvp section" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="rsvp-art" aria-hidden="true"></div>
+      <div class="section-inner rsvp-inner">
+        <div class="rsvp-intro">
+          <p class="eyebrow">We hope you can join us</p>
+          <h2 id="rsvp-title">Will you celebrate with us?</h2>
+          <p>Please respond by <strong id="rsvp-deadline">30th January 2027</strong>. You can reply for yourself and everyone coming with you in one form.</p>
+          <div class="rsvp-contact">
+            <span>Questions?</span>
+            <a id="contact-email" href="mailto:rsvp@example.com">rsvp@example.com</a>
+          </div>
+        </div>
+
+        <div class="form-shell">
+          <form id="rsvp-form" novalidate>
+            <div class="form-field">
+              <label for="guest-name">Your full name <span aria-hidden="true">*</span></label>
+              <input id="guest-name" name="guestName" type="text" autocomplete="name" maxlength="120" required placeholder="Name and surname">
+            </div>
+
+            <fieldset class="attendance-field">
+              <legend>Can you join us? <span aria-hidden="true">*</span></legend>
+              <div class="attendance-options">
+                <label class="choice-card">
+                  <input type="radio" name="attending" value="yes" required>
+                  <span class="choice-content"><strong>Joyfully accepts</strong><small>We’ll be there</small></span>
+                  <span class="choice-mark" aria-hidden="true">✓</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="attending" value="no" required>
+                  <span class="choice-content"><strong>Regretfully declines</strong><small>We’ll celebrate from afar</small></span>
+                  <span class="choice-mark" aria-hidden="true">✓</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div id="attending-fields" hidden>
+              <div class="form-field">
+                <label for="party-size">Total number attending, including you <span aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select id="party-size" name="partySize">
+                    <option value="1">1 person</option>
+                    <option value="2">2 people</option>
+                    <option value="3">3 people</option>
+                    <option value="4">4 people</option>
+                    <option value="5">5 people</option>
+                    <option value="6">6 people</option>
+                    <option value="7">7 people</option>
+                    <option value="8">8 people</option>
+                    <option value="9">9 people</option>
+                    <option value="10">10 people</option>
+                    <option value="11">11 people</option>
+                    <option value="12">12 people</option>
+                  </select>
+                </div>
+                <p class="field-help">For parties larger than 12, please contact us directly.</p>
+              </div>
+              <div class="form-field">
+                <label for="additional-guests">Who is coming with you?</label>
+                <input id="additional-guests" name="additionalGuests" type="text" maxlength="500" placeholder="Names of other guests in your party">
+              </div>
+              <div class="form-field">
+                <label for="dietary">Dietary requirements or allergies</label>
+                <textarea id="dietary" name="dietary" rows="3" maxlength="1000" placeholder="Please include the guest name for each requirement"></textarea>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="180" placeholder="you@example.com">
+              </div>
+              <div class="form-field">
+                <label for="phone">Phone number</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="60" placeholder="Optional">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="message">A note for Gem & Tom</label>
+              <textarea id="message" name="message" rows="3" maxlength="1000" placeholder="Share a memory, a song request, or anything we should know"></textarea>
+            </div>
+
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="button button-primary submit-button" type="submit">
+              <span class="submit-label">Send our response</span>
+              <span class="submit-loading" hidden>Sending…</span>
+            </button>
+            <p class="privacy-note">Your details are used only to organise this celebration.</p>
+          </form>
+
+          <div class="form-success" id="form-success" role="status" tabindex="-1" hidden>
+            <span class="success-heart" aria-hidden="true">♡</span>
+            <p class="eyebrow">Response received</p>
+            <h3 id="success-title">Thank you!</h3>
+            <p id="success-message"></p>
+            <button class="text-link" id="edit-response" type="button">Send another response</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-monogram" aria-hidden="true">G&T</div>
+    <p>Here’s to the last 20 years, the next 20 years<br>and everything in between.</p>
+    <p class="footer-date">28 August 2027 · Tuscany, Italy</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

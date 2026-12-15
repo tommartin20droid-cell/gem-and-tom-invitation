@@ -1,0 +1,112 @@
+window.EVENT_DETAILS = {
+  couple: "Gem & Tom",
+  siteUrl: "https://tommartin20droid-cell.github.io/gem-and-tom-invitation",
+  apiUrl: "https://goofsta241route.asuscomm.com",
+  title: "20 years of us, a lifetime to go…",
+  eventType: "Wedding vow renewal",
+  date: {
+    weekday: "Saturday",
+    day: "28",
+    month: "August",
+    year: "2027",
+    display: "Saturday 28th August 2027",
+    time: "10am – 10pm",
+    rsvpDeadline: "30th January 2027"
+  },
+  venue: {
+    name: "Agriturismo Valleverde",
+    addressLines: [
+      "Agriturismo Valleverde",
+      "Via Montecarlo, 15/A",
+      "52027 San Giovanni Valdarno AR",
+      "Tuscany, Italy"
+    ],
+    mapQuery: "Agriturismo Valleverde, Via Montecarlo 15/A, 52027 San Giovanni Valdarno AR, Italy",
+    note: "Our celebration will take place at Agriturismo Valleverde, a country villa set among 36 hectares of woodland and vineyards in the Alto Valdarno hills.",
+    website: "https://www.agriturismovalleverde.com/",
+    galleryUrl: "https://www.agriturismovalleverde.com/gallery/",
+    photoCredit: "Photographs courtesy of Agriturismo Valleverde’s official website.",
+    photos: [
+      {
+        src: "assets/valleverde-evening.webp",
+        alt: "Agriturismo Valleverde at dusk, with warm lights and a long celebration table on the lawn",
+        caption: "The villa and gardens at dusk"
+      },
+      {
+        src: "assets/valleverde-aerial.webp",
+        alt: "Aerial view of Agriturismo Valleverde, its gardens, swimming pool and surrounding woodland",
+        caption: "The estate from above"
+      },
+      {
+        src: "assets/valleverde-garden.webp",
+        alt: "The main villa and outdoor seating on the lawn at Agriturismo Valleverde",
+        caption: "The villa garden"
+      },
+      {
+        src: "assets/valleverde-table.webp",
+        alt: "A long outdoor celebration table decorated with flowers beneath white parasols",
+        caption: "Outdoor celebrations"
+      },
+      {
+        src: "assets/valleverde-pool.webp",
+        alt: "The swimming pool and villa at Agriturismo Valleverde",
+        caption: "The pool and grounds"
+      },
+      {
+        src: "assets/valleverde-dining.webp",
+        alt: "A bright dining room at Agriturismo Valleverde with decorated celebration tables",
+        caption: "The dining room"
+      }
+    ]
+  },
+  contact: {
+    email: "rsvp@example.com",
+    phoneDisplay: "Contact details to be confirmed"
+  },
+  travel: {
+    intro: "San Giovanni Valdarno is between Florence and Arezzo, with good rail connections across Tuscany. Flight routes and timetables can change, so please check with the airline and train operators before booking.",
+    airports: [
+      {
+        title: "From Leeds",
+        airport: "Leeds Bradford Airport (LBA)",
+        summary: "Fly towards Florence or Pisa, then continue by train or car.",
+        steps: [
+          "Check flights from Leeds Bradford to Florence (FLR) or Pisa (PSA). Depending on the season, a connection may be required; Rome and Bologna are useful alternatives.",
+          "From Florence, take a regional train towards Arezzo or Terranuova Bracciolini and check for services stopping at San Giovanni Valdarno.",
+          "From Pisa, travel by rail via Pisa Centrale and Florence Santa Maria Novella, then continue towards San Giovanni Valdarno.",
+          "Allow roughly 2–3 hours for the onward journey, including connections. Hiring a car is another option and may be useful for exploring the countryside."
+        ]
+      },
+      {
+        title: "From Manchester",
+        airport: "Manchester Airport (MAN)",
+        summary: "Look for the most suitable flight to Florence or Pisa, then travel onward by rail or car.",
+        steps: [
+          "Check direct and connecting flights from Manchester to Florence (FLR) and Pisa (PSA). Compare arrival times with onward trains before choosing.",
+          "From Florence, continue by regional train towards Arezzo or Terranuova Bracciolini, checking that your service stops at San Giovanni Valdarno.",
+          "From Pisa, travel via Pisa Centrale and Florence Santa Maria Novella, then take the onward regional service.",
+          "Allow roughly 2–3 hours for the onward journey, including connections. We will add recommended arrival times and any group-transfer details here later."
+        ]
+      }
+    ],
+    note: "Agriturismo Valleverde is in the countryside outside the town centre, so the final part of the journey will require a car, taxi or arranged transfer. We will add recommended arrival times, transfer details and accommodation suggestions closer to the celebration. Please check flight and train timetables before booking."
+  },
+  itinerary: [
+    {
+      time: "10am",
+      title: "Welcome & ceremony",
+      description: "Full timings and arrival guidance will be added once the ceremony arrangements are confirmed."
+    },
+    {
+      time: "Daytime",
+      title: "Food, sunshine & celebrations",
+      description: "We are planning a relaxed Tuscan day with delicious food, flowing drinks, and time together."
+    },
+    {
+      time: "Evening",
+      title: "Music & dancing",
+      description: "Further details about the evening celebration and the end of the night will appear here."
+    }
+  ],
+  itineraryNote: "This is a preliminary outline, not the final running order. Please check back for updated timings, transfers, dress guidance, and other weekend plans."
+};
