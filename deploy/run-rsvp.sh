@@ -6,6 +6,12 @@ if [ -f "$CONFIG_FILE" ]; then
   . "$CONFIG_FILE"
   set +a
 fi
+PUBLIC_CONFIG_FILE="$HOME/.config/invitation-api/public"
+if [ -f "$PUBLIC_CONFIG_FILE" ]; then
+  set -a
+  . "$PUBLIC_CONFIG_FILE"
+  set +a
+fi
 export NODE_ENV=production
 export PORT=3000
 export BIND_HOST=127.0.0.1
