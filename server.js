@@ -49,7 +49,7 @@ db.exec(`
     created_at TEXT NOT NULL,
     guest_name TEXT NOT NULL,
     attending INTEGER NOT NULL CHECK (attending IN (0, 1)),
-    party_size INTEGER NOT NULL CHECK (party_size >= 0 AND party_size <= 12),
+    party_size INTEGER NOT NULL CHECK (party_size >= 0 AND party_size <= 6),
     email TEXT NOT NULL DEFAULT '',
     phone TEXT NOT NULL DEFAULT '',
     additional_guests TEXT NOT NULL DEFAULT '',
@@ -149,8 +149,8 @@ function validateRsvp(input) {
   if (![true, false, 'yes', 'no'].includes(input.attending)) {
     return { error: 'Please tell us whether you can attend.' };
   }
-  if (attending && (!Number.isInteger(partySize) || partySize < 1 || partySize > 12)) {
-    return { error: 'Please choose a party size between 1 and 12.' };
+  if (attending && (!Number.isInteger(partySize) || partySize < 1 || partySize > 6)) {
+    return { error: 'Please choose a party size between 1 and 6.' };
   }
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { error: 'Please enter a valid email address or leave it blank.' };

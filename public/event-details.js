@@ -229,7 +229,12 @@ window.EVENT_DETAILS = {
       time: "10:00pm",
       title: "Farewell to day guests",
       description: "Our thanks and goodbyes as day guests head home with memories of a wonderful Tuscan celebration."
+    },
+    {
+      time: "10:00pm",
+      title: "Bedtime",
+      description: "Time to turn in and rest after a wonderful day of celebration. We look forward to seeing everyone again in the morning."
     }
   ],
-  itineraryNote: "Timings are approximate and may shift a little as the day unfolds. We’ll add final arrival, transfer and dress guidance closer to the celebration."
+  itineraryNote: "The full weekend itinerary is for all guests, whether you are staying on site or joining us for the day. Timings are approximate and may shift a little as the celebration unfolds. We’ll add final arrival, transfer and dress guidance closer to the celebration."
 };

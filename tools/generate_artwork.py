@@ -78,9 +78,10 @@ def make_invitation(qr):
     tracked(d, 1130, 'AGRITURISMO VALLEVERDE', 'bask', 39, INK, 4)
     text(d, 1190, 'Via Montecarlo, 15/A', 'bask', 31, INK)
     text(d, 1235, '52027 San Giovanni Valdarno AR, Italy', 'bask', 31, INK)
-    text(d, 1320, 'Join us for a day filled with love, sunshine, delicious food,\nflowing drinks, music, dancing and unforgettable memories.', 'bask_i', 32, INK)
-    text(d, 1445, 'La Dolce Vita — The Sweet Life', 'snell', 68, '#81834B')
-    text(d, 1555, 'Here’s to the last 20 years, the next 20 years\nand everything in between.', 'bask_i', 30, INK)
+    text(d, 1280, 'Full weekend itinerary for all guests, whether staying on site or joining for the day.', 'bask_i', 26, INK)
+    text(d, 1340, 'Join us for a day filled with love, sunshine, delicious food,\nflowing drinks, music, dancing and unforgettable memories.', 'bask_i', 32, INK)
+    text(d, 1460, 'La Dolce Vita — The Sweet Life', 'snell', 68, '#81834B')
+    text(d, 1565, 'Here’s to the last 20 years, the next 20 years\nand everything in between.', 'bask_i', 30, INK)
     image = paper(image, .025)
     qr_size = 330
     qr = qr.resize((qr_size, qr_size), Image.Resampling.NEAREST)
@@ -110,6 +111,8 @@ Via Montecarlo, 15/A
 52027 San Giovanni Valdarno AR, Italy
 
 The celebrations begin on Friday 27th August with a welcome BBQ and drinks at 6:30pm, a pub quiz at 8pm, and music afterwards.
+
+The full weekend itinerary is for everyone, including guests not staying on site. Saturday finishes with farewells to day guests at 10pm and bedtime for those staying over.
 
 View the full invitation, travel guidance, itinerary and RSVP here:
 {site_url}
