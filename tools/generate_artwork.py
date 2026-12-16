@@ -74,7 +74,7 @@ def make_invitation(qr):
     text(d, 770, 'Twenty years of love, laughter, adventures and memories.\nWe want to celebrate surrounded by the friends and family\nwho mean the most to us.', 'bask_i', 33, INK)
     rule(d, 945, 300, 1300, '#81834B', 2)
     tracked(d, 995, 'SATURDAY 28TH AUGUST 2027', 'bask', 48, '#33452F', 4)
-    text(d, 1070, '10am – 10pm', 'bask_i', 36, INK)
+    text(d, 1070, '10:30am – 10pm', 'bask_i', 36, INK)
     tracked(d, 1130, 'AGRITURISMO VALLEVERDE', 'bask', 39, INK, 4)
     text(d, 1190, 'Via Montecarlo, 15/A', 'bask', 31, INK)
     text(d, 1235, '52027 San Giovanni Valdarno AR, Italy', 'bask', 31, INK)
@@ -104,7 +104,7 @@ def make_message():
 Together with our favourite people, we invite you to celebrate our wedding vow renewal in the beautiful Tuscan countryside.
 
 Saturday 28th August 2027
-10am – 10pm
+10:30am – 10pm
 Agriturismo Valleverde
 Via Montecarlo, 15/A
 52027 San Giovanni Valdarno AR, Italy

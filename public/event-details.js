@@ -11,7 +11,7 @@ window.EVENT_DETAILS = {
     month: "August",
     year: "2027",
     display: "Saturday 28th August 2027",
-    time: "10am – 10pm",
+    time: "10:30am – 10pm",
     rsvpDeadline: "30th January 2027"
   },
   venue: {
@@ -94,20 +94,55 @@ window.EVENT_DETAILS = {
   },
   itinerary: [
     {
-      time: "10am",
-      title: "Welcome & ceremony",
-      description: "Full timings and arrival guidance will be added once the ceremony arrangements are confirmed."
+      time: "10:30am",
+      title: "Day guests arrive",
+      description: "Welcome drinks, soft background music and time to mingle before the ceremony."
     },
     {
-      time: "Daytime",
-      title: "Food, sunshine & celebrations",
-      description: "We are planning a relaxed Tuscan day with delicious food, flowing drinks, and time together."
+      time: "11:00am",
+      title: "Renewal of vows ceremony",
+      description: "A beautiful, personal ceremony lasting approximately 30 minutes, including readings, exchanging vows and perhaps a special song."
     },
     {
-      time: "Evening",
-      title: "Music & dancing",
-      description: "Further details about the evening celebration and the end of the night will appear here."
+      time: "11:30am",
+      title: "Celebration drinks & photographs",
+      description: "Raise a glass to the happy couple! Enjoy prosecco, cocktails or refreshments, with group photographs and relaxed mingling around the villa."
+    },
+    {
+      time: "12:30pm",
+      title: "Three-course celebration lunch",
+      description: "Everyone sits down together for a leisurely three-course meal. Allow around two hours for the meal, with a few short speeches or toasts between courses."
+    },
+    {
+      time: "2:45pm",
+      title: "Garden games & afternoon fun",
+      description: "A relaxed afternoon of lawn games and music. Guests can also relax by the pool or enjoy the gardens."
+    },
+    {
+      time: "4:30pm",
+      title: "Cake, coffee & a little downtime",
+      description: "A chance to recharge, enjoy a slice of celebration cake, change into something comfortable or simply spend time chatting."
+    },
+    {
+      time: "5:30pm",
+      title: "Music, dancing & evening celebrations",
+      description: "We’ll start with a special dance for the couple, then open the dance floor to everyone. A playlist or DJ will keep the atmosphere fun and informal."
+    },
+    {
+      time: "7:30pm",
+      title: "Pizza party",
+      description: "An informal pizza party to refuel before more dancing and evening celebrations."
+    },
+    {
+      time: "9:00pm",
+      title: "Evening under the stars",
+      description: "More dancing, drinks and relaxed conversation. Fairy lights, candles and music create a lovely atmosphere as the evening draws on."
+    },
+    {
+      time: "10:00pm",
+      title: "Farewell to day guests",
+      description: "Our thanks and goodbyes as day guests head home with memories of a wonderful Tuscan celebration."
     }
   ],
-  itineraryNote: "This is a preliminary outline, not the final running order. Please check back for updated timings, transfers, dress guidance, and other weekend plans."
+  itineraryNote: "Timings are approximate and may shift a little as the day unfolds. We’ll add final arrival, transfer and dress guidance closer to the celebration."
 };
