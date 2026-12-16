@@ -92,6 +92,27 @@ window.EVENT_DETAILS = {
     ],
     note: "Agriturismo Valleverde is in the countryside outside the town centre, so the final part of the journey will require a car, taxi or arranged transfer. We will add recommended arrival times, transfer details and accommodation suggestions closer to the celebration. Please check flight and train timetables before booking."
   },
+  welcomeEvening: {
+    date: "Friday 27th August 2027",
+    title: "Welcome BBQ, drinks & pub quiz",
+    events: [
+      {
+        time: "6:30–8:00pm",
+        title: "BBQ & drinks",
+        description: "Join us for a relaxed welcome evening with a BBQ and drinks, giving everyone a chance to meet, mingle and settle in."
+      },
+      {
+        time: "8:00pm",
+        title: "Pub quiz",
+        description: "Teams, trivia and a little friendly competition to get the weekend celebrations going."
+      },
+      {
+        time: "After the quiz",
+        title: "Music & evening social",
+        description: "Music, drinks and relaxed conversation to round off our first evening together."
+      }
+    ]
+  },
   itinerary: [
     {
       time: "10:30am",

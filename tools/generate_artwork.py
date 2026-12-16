@@ -109,6 +109,8 @@ Agriturismo Valleverde
 Via Montecarlo, 15/A
 52027 San Giovanni Valdarno AR, Italy
 
+The celebrations begin on Friday 27th August with a welcome BBQ and drinks at 6:30pm, a pub quiz at 8pm, and music afterwards.
+
 View the full invitation, travel guidance, itinerary and RSVP here:
 {site_url}
 

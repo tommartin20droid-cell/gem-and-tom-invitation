@@ -505,3 +505,17 @@ footer a { color: #d8d9c4; font-family: var(--sans); font-size: 11px; letter-spa
   overflow: hidden;
 }
 .turnstile-widget iframe { max-width: 100%; }
+
+.weekend-day + .weekend-day { margin-top: 64px; }
+.weekend-day .eyebrow { margin-bottom: 12px; }
+.weekend-title {
+  margin-bottom: 24px;
+  color: var(--forest);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+@media (max-width: 640px) {
+  .weekend-day + .weekend-day { margin-top: 48px; }
+  .weekend-title { font-size: 29px; }
+}
