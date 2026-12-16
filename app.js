@@ -97,10 +97,6 @@ function populateEventDetails() {
   document.getElementById('itinerary-note').textContent = details.itineraryNote;
   document.getElementById('admin-link').href = `${apiBaseUrl}/admin`;
 
-  const email = document.getElementById('contact-email');
-  email.textContent = details.contact.email;
-  email.href = `mailto:${details.contact.email}`;
-
   const travelCards = document.getElementById('travel-cards');
   details.travel.airports.forEach(journey => {
     const card = element('article', 'travel-card');

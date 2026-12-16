@@ -319,8 +319,6 @@ address { margin-bottom: 25px; font-style: normal; line-height: 1.8; }
 .rsvp-inner { position: relative; display: grid; grid-template-columns: .8fr 1.2fr; gap: 85px; align-items: start; }
 .rsvp-intro { padding-top: 35px; }
 .rsvp-intro > p:not(.eyebrow) { max-width: 420px; }
-.rsvp-contact { display: grid; gap: 5px; margin-top: 40px; font-size: 16px; }
-.rsvp-contact span { color: var(--muted); font-family: var(--sans); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 .form-shell { min-height: 500px; padding: 50px; background: var(--paper); border: 1px solid #d6c8b4; box-shadow: var(--shadow); }
 .form-field { margin-bottom: 26px; }
 .form-field label, fieldset legend { display: block; margin-bottom: 9px; color: var(--forest); font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; }
