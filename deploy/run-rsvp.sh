@@ -18,6 +18,12 @@ if [ -f "$TURNSTILE_CONFIG_FILE" ]; then
   . "$TURNSTILE_CONFIG_FILE"
   set +a
 fi
+ADMIN_CONFIG_FILE="$HOME/.config/invitation-api/admin"
+if [ -f "$ADMIN_CONFIG_FILE" ]; then
+  set -a
+  . "$ADMIN_CONFIG_FILE"
+  set +a
+fi
 export NODE_ENV=production
 export PORT=3000
 export BIND_HOST=127.0.0.1

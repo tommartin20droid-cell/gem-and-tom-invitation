@@ -4,6 +4,7 @@ const fsp = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
+const { createAdminSite } = require('./admin-site');
 
 const PORT = Number(process.env.PORT || 3000);
 const BIND_HOST = process.env.BIND_HOST || '127.0.0.1';
@@ -195,6 +196,12 @@ function clientIp(req) {
   return req.socket.remoteAddress || 'unknown';
 }
 
+const adminSite = createAdminSite({
+  username: process.env.ADMIN_USERNAME || 'admin',
+  passwordHash: process.env.ADMIN_PASSWORD_HASH || '',
+  clientIp
+});
+
 function withinRateLimit(req) {
   const now = Date.now();
   const ip = clientIp(req);
@@ -285,7 +292,7 @@ async function handleRsvp(req, res) {
 }
 
 function handleAdminList(req, res) {
-  if (!isAdmin(req)) return sendJson(req, res, 401, { ok: false, error: 'Unauthorised' });
+  if (!isAdmin(req) && !adminSite.hasSession(req)) return sendJson(req, res, 401, { ok: false, error: 'Unauthorised' });
   const responses = allRsvps();
   const attending = responses.filter(response => response.attending);
   return sendJson(req, res, 200, {
@@ -307,7 +314,7 @@ function csvCell(value) {
 }
 
 function handleAdminCsv(req, res) {
-  if (!isAdmin(req)) return sendJson(req, res, 401, { ok: false, error: 'Unauthorised' });
+  if (!isAdmin(req) && !adminSite.hasSession(req)) return sendJson(req, res, 401, { ok: false, error: 'Unauthorised' });
   const fields = ['id', 'createdAt', 'guestName', 'attending', 'partySize', 'email', 'phone', 'additionalGuests', 'dietary', 'message'];
   const rows = allRsvps().map(response => fields.map(field => csvCell(response[field])).join(','));
   res.writeHead(200, {
@@ -365,6 +372,7 @@ const server = http.createServer(async (req, res) => {
     });
     return res.end();
   }
+  if (adminSite.handle(req, res, url, allRsvps)) return;
   if (url.pathname === '/health') {
     db.prepare('SELECT 1').get();
     return sendJson(req, res, 200, { ok: true, database: 'sqlite' });

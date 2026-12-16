@@ -598,3 +598,6 @@ footer a { color: #d8d9c4; font-family: var(--sans); font-size: 11px; letter-spa
 @media (max-width: 640px) {
   .destination-card > img { height: 230px; }
 }
+
+.admin-link { display: inline-block; margin-top: 22px; opacity: .6; font-size: 10px; }
+.admin-link:hover { opacity: 1; }
