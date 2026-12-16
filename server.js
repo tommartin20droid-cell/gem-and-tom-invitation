@@ -127,13 +127,16 @@ function sendJson(req, res, status, payload) {
     'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'no-referrer',
-    'X-Frame-Options': 'DENY'
+    'X-Frame-Options': 'DENY',
+    'Content-Security-Policy': "default-src 'none'; base-uri 'none'; frame-ancestors 'none'"
   });
   res.end(JSON.stringify(payload));
 }
 
 function cleanString(value, maxLength) {
-  return typeof value === 'string' ? value.trim().slice(0, maxLength) : '';
+  return typeof value === 'string'
+    ? value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, maxLength)
+    : '';
 }
 
 function validateRsvp(input) {
@@ -334,7 +337,10 @@ async function serveStatic(req, res, pathname) {
       'Content-Length': content.length,
       'Cache-Control': ['.html', '.css', '.js'].includes(path.extname(filePath)) ? 'no-cache' : 'public, max-age=300',
       'X-Content-Type-Options': 'nosniff',
-      'Referrer-Policy': 'strict-origin-when-cross-origin'
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'X-Frame-Options': 'DENY',
+      'Content-Security-Policy': "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://*.trycloudflare.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()'
     });
     res.end(req.method === 'HEAD' ? undefined : content);
   } catch (error) {

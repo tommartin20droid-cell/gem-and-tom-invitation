@@ -1,6 +1,7 @@
 const details = window.EVENT_DETAILS;
 const localPreview = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const apiBaseUrl = localPreview ? '' : details.apiUrl.replace(/\/$/, '');
+window.onTurnstileLoad = () => document.dispatchEvent(new Event('turnstile-ready'));
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -27,18 +28,68 @@ function populateEventDetails() {
   credit.append(document.createTextNode(' ↗'));
 
   const gallery = document.getElementById('photo-gallery');
-  details.venue.photos.forEach((photo, index) => {
-    const figure = element('figure', index === 0 ? 'venue-photo venue-photo-featured' : 'venue-photo');
-    const image = document.createElement('img');
+  const viewport = element('div', 'carousel-viewport');
+  const figure = element('figure', 'venue-photo');
+  const image = document.createElement('img');
+  image.width = 1000;
+  image.height = 750;
+  image.decoding = 'async';
+  const caption = element('figcaption', '');
+  figure.append(image, caption);
+
+  const previous = element('button', 'carousel-arrow carousel-previous', '←');
+  previous.type = 'button';
+  previous.setAttribute('aria-label', 'Previous venue photograph');
+  const next = element('button', 'carousel-arrow carousel-next', '→');
+  next.type = 'button';
+  next.setAttribute('aria-label', 'Next venue photograph');
+  viewport.append(previous, figure, next);
+
+  const meta = element('div', 'carousel-meta');
+  meta.setAttribute('aria-live', 'polite');
+  const counter = element('span', 'carousel-counter');
+  const dots = element('div', 'carousel-dots');
+  dots.setAttribute('aria-label', 'Choose a venue photograph');
+  meta.append(counter, dots);
+  gallery.append(viewport, meta);
+
+  let currentPhoto = 0;
+  const dotButtons = details.venue.photos.map((photo, index) => {
+    const dot = element('button', 'carousel-dot');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `Show photograph ${index + 1}: ${photo.caption}`);
+    dot.addEventListener('click', () => showPhoto(index));
+    dots.append(dot);
+    return dot;
+  });
+
+  function showPhoto(index) {
+    currentPhoto = (index + details.venue.photos.length) % details.venue.photos.length;
+    const photo = details.venue.photos[currentPhoto];
     image.src = photo.src;
     image.alt = photo.alt;
-    image.width = 1000;
-    image.height = 750;
-    image.loading = index === 0 ? 'eager' : 'lazy';
-    image.decoding = 'async';
-    figure.append(image, element('figcaption', '', photo.caption));
-    gallery.append(figure);
+    caption.textContent = photo.caption;
+    counter.textContent = `${currentPhoto + 1} / ${details.venue.photos.length}`;
+    dotButtons.forEach((dot, dotIndex) => {
+      const selected = dotIndex === currentPhoto;
+      dot.classList.toggle('carousel-dot-active', selected);
+      dot.setAttribute('aria-current', selected ? 'true' : 'false');
+    });
+  }
+  previous.addEventListener('click', () => showPhoto(currentPhoto - 1));
+  next.addEventListener('click', () => showPhoto(currentPhoto + 1));
+  gallery.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); showPhoto(currentPhoto - 1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); showPhoto(currentPhoto + 1); }
   });
+  let touchStartX = 0;
+  gallery.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+  gallery.addEventListener('touchend', event => {
+    const distance = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(distance) > 50) showPhoto(currentPhoto + (distance < 0 ? 1 : -1));
+  }, { passive: true });
+  details.venue.photos.forEach(photo => { const preload = new Image(); preload.src = photo.src; });
+  showPhoto(0);
 
   document.getElementById('travel-intro').textContent = details.travel.intro;
   document.getElementById('travel-note').textContent = details.travel.note;
@@ -61,6 +112,54 @@ function populateEventDetails() {
     journey.steps.forEach(step => list.append(element('li', '', step)));
     card.append(list);
     travelCards.append(card);
+  });
+
+  const venueQuery = encodeURIComponent(details.venue.mapQuery);
+  document.getElementById('nearby-intro').textContent = details.nearby.intro;
+  document.getElementById('nearby-note').textContent = details.nearby.travelNote;
+  document.getElementById('nearby-map').src = `https://www.google.com/maps?q=${venueQuery}&output=embed`;
+  document.getElementById('nearby-map-link').href = `https://www.google.com/maps/search/?api=1&query=${venueQuery}`;
+  const destinations = document.getElementById('nearby-destinations');
+  details.nearby.destinations.forEach(destination => {
+    const card = element('article', 'destination-card');
+    const image = document.createElement('img');
+    image.src = destination.image;
+    image.alt = destination.alt;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.width = 1200;
+    image.height = 800;
+
+    const body = element('div', 'destination-body');
+    body.append(
+      element('h3', '', destination.name),
+      element('p', 'destination-description', destination.description)
+    );
+    const journeys = element('div', 'destination-journeys');
+    const car = element('div', 'journey-option');
+    car.append(element('strong', '', 'By car'), element('span', '', destination.car));
+    const publicTransport = element('div', 'journey-option');
+    publicTransport.append(element('strong', '', 'Public transport'), element('span', '', destination.publicTransport));
+    journeys.append(car, publicTransport);
+
+    const directions = element('a', 'text-link', 'Plan this journey ↗');
+    directions.href = `https://www.google.com/maps/dir/?api=1&origin=${venueQuery}&destination=${encodeURIComponent(`${destination.name}, Tuscany, Italy`)}&travelmode=driving`;
+    directions.target = '_blank';
+    directions.rel = 'noopener';
+
+    const credit = element('p', 'destination-credit');
+    const author = element('a', '', `Photo: ${destination.credit}`);
+    author.href = destination.sourceUrl;
+    author.target = '_blank';
+    author.rel = 'noopener';
+    const licence = element('a', '', destination.license);
+    licence.href = destination.licenseUrl;
+    licence.target = '_blank';
+    licence.rel = 'noopener';
+    credit.append(author, document.createTextNode(' · '), licence);
+    body.append(journeys, directions, credit);
+    card.append(image, body);
+    destinations.append(card);
   });
 
   function renderTimeline(containerId, items) {
