@@ -92,6 +92,72 @@ window.EVENT_DETAILS = {
     ],
     note: "Agriturismo Valleverde is in the countryside outside the town centre, so the final part of the journey will require a car, taxi or arranged transfer. We will add recommended arrival times, transfer details and accommodation suggestions closer to the celebration. Please check flight and train timetables before booking."
   },
+  nearby: {
+    intro: "Make the most of your time in Tuscany. These are some of our favourite places within reach of Valleverde, whether you are planning a day trip or extending your stay.",
+    travelNote: "Journey times are approximate and from Agriturismo Valleverde or San Giovanni Valdarno station, depending on the option. Traffic, connections and walking time can vary, so please check current maps, train timetables and bus services before travelling.",
+    destinations: [
+      {
+        name: "Arezzo",
+        image: "assets/nearby-arezzo.webp",
+        alt: "The historic Piazza Grande in Arezzo",
+        description: "Our closest major city, with the beautiful Piazza Grande, medieval streets, antiques and Piero della Francesca’s celebrated frescoes.",
+        car: "35–45 min by car",
+        publicTransport: "About 25–40 min by regional train to Arezzo",
+        credit: "Andrewrabbott",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Piazza_Grande,_Arezzo.JPG"
+      },
+      {
+        name: "Florence",
+        image: "assets/nearby-florence.webp",
+        alt: "Florence and the Duomo viewed from Piazzale Michelangelo",
+        description: "Renaissance art and architecture, the Duomo, Uffizi, Ponte Vecchio, and unforgettable views from Piazzale Michelangelo.",
+        car: "50–70 min by car",
+        publicTransport: "About 40–60 min by regional train to Firenze Santa Maria Novella",
+        credit: "Giorgio Galeotti",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Firenze_-_Piazzale_Michelangelo,_Firenze,_Italy_-_April_6,_2015_02.jpg"
+      },
+      {
+        name: "Siena",
+        image: "assets/nearby-siena.webp",
+        alt: "Piazza del Campo and the Torre del Mangia in Siena",
+        description: "A beautifully preserved medieval city, famous for Piazza del Campo, the Torre del Mangia, its cathedral and atmospheric lanes.",
+        car: "60–85 min by car",
+        publicTransport: "Around 1¾–2½ hours by train and bus, usually via Empoli or Florence",
+        credit: "Zairon",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Siena_Cattedrale_nuova_Vista_su_la_Piazza_del_Campo_2.jpg"
+      },
+      {
+        name: "San Gimignano",
+        image: "assets/nearby-san-gimignano.webp",
+        alt: "The medieval towers of San Gimignano among the Tuscan hills",
+        description: "The famous towers of this UNESCO-listed hill town, with medieval walls, local Vernaccia wine and sweeping countryside views.",
+        car: "60–85 min by car",
+        publicTransport: "Around 1½–2 hours by train to Poggibonsi-San Gimignano, then bus or taxi",
+        credit: "Chensiyuan",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:1_Aerial_pano_san_gimignano_(2)a.jpg"
+      },
+      {
+        name: "Poggibonsi",
+        image: "assets/nearby-poggibonsi.webp",
+        alt: "Poggibonsi and the surrounding Tuscan countryside",
+        description: "A quieter stop for exploring Chianti, with a historic centre and a useful station for reaching San Gimignano and nearby villages.",
+        car: "45–60 min by car",
+        publicTransport: "About 55–85 min by train, usually via Empoli",
+        credit: "LigaDue",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:PoggibonsiPanorama4.jpg"
+      }
+    ]
+  },
   welcomeEvening: {
     date: "Friday 27th August 2027",
     title: "Welcome BBQ, drinks & pub quiz",
