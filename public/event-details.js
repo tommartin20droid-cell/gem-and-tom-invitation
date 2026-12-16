@@ -60,10 +60,6 @@ window.EVENT_DETAILS = {
       }
     ]
   },
-  contact: {
-    email: "rsvp@example.com",
-    phoneDisplay: "Contact details to be confirmed"
-  },
   travel: {
     intro: "San Giovanni Valdarno is between Florence and Arezzo, with good rail connections across Tuscany. Flight routes and timetables can change, so please check with the airline and train operators before booking.",
     airports: [
