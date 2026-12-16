@@ -13,6 +13,10 @@ const DATA_DIR = path.join(__dirname, 'data');
 const DB_PATH = process.env.DB_PATH || path.join(DATA_DIR, 'rsvps.sqlite');
 const LEGACY_JSON_FILE = path.join(DATA_DIR, 'rsvps.json');
 const ADMIN_API_TOKEN = process.env.ADMIN_API_TOKEN || '';
+const TURNSTILE_SECRET_KEY = process.env.TURNSTILE_SECRET_KEY ||
+  (process.env.NODE_ENV === 'production' ? '' : '1x0000000000000000000000000000000AA');
+const TURNSTILE_HOSTNAME = process.env.TURNSTILE_HOSTNAME || '';
+const MIN_FORM_TIME_MS = 3000;
 const TRUST_PROXY = process.env.TRUST_PROXY === 'true';
 const RATE_LIMIT_MAX = Number(process.env.RATE_LIMIT_MAX || 20);
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
@@ -214,6 +218,26 @@ function isAdmin(req) {
   return crypto.timingSafeEqual(Buffer.from(supplied), Buffer.from(expected));
 }
 
+async function verifyTurnstile(req, token) {
+  if (!TURNSTILE_SECRET_KEY || !token) return false;
+  const parameters = new URLSearchParams({
+    secret: TURNSTILE_SECRET_KEY,
+    response: token
+  });
+  if (TRUST_PROXY) parameters.set('remoteip', clientIp(req));
+  const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: parameters,
+    signal: AbortSignal.timeout(8000)
+  });
+  if (!response.ok) return false;
+  const result = await response.json();
+  if (!result.success) return false;
+  if (TURNSTILE_HOSTNAME && result.hostname !== TURNSTILE_HOSTNAME) return false;
+  return true;
+}
+
 async function handleRsvp(req, res) {
   if (!withinRateLimit(req)) {
     res.setHeader('Retry-After', Math.ceil(RATE_LIMIT_WINDOW_MS / 1000));
@@ -226,6 +250,20 @@ async function handleRsvp(req, res) {
       input = JSON.parse(raw);
     } catch {
       return sendJson(req, res, 400, { ok: false, error: 'The response could not be read. Please try again.' });
+    }
+    if (cleanString(input.website, 200)) {
+      return sendJson(req, res, 201, { ok: true, attending: true, partySize: 1 });
+    }
+    const startedAt = Number(input.formStartedAt);
+    if (!Number.isFinite(startedAt) || startedAt > Date.now() || Date.now() - startedAt < MIN_FORM_TIME_MS) {
+      return sendJson(req, res, 400, { ok: false, error: 'Please wait a moment before sending your response.' });
+    }
+    if (!TURNSTILE_SECRET_KEY) {
+      return sendJson(req, res, 503, { ok: false, error: 'RSVP protection is not configured. Please contact the hosts.' });
+    }
+    const turnstileValid = await verifyTurnstile(req, cleanString(input.turnstileToken, 4096));
+    if (!turnstileValid) {
+      return sendJson(req, res, 403, { ok: false, error: 'The anti-spam check failed. Please refresh and try again.' });
     }
     const result = validateRsvp(input);
     if (result.error) return sendJson(req, res, 400, { ok: false, error: result.error });

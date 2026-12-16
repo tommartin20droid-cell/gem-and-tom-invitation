@@ -12,6 +12,12 @@ if [ -f "$PUBLIC_CONFIG_FILE" ]; then
   . "$PUBLIC_CONFIG_FILE"
   set +a
 fi
+TURNSTILE_CONFIG_FILE="$HOME/.config/invitation-api/turnstile"
+if [ -f "$TURNSTILE_CONFIG_FILE" ]; then
+  set -a
+  . "$TURNSTILE_CONFIG_FILE"
+  set +a
+fi
 export NODE_ENV=production
 export PORT=3000
 export BIND_HOST=127.0.0.1

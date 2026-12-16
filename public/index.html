@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="styles.css?v=1">
   <script src="event-details.js" defer></script>
   <script src="app.js" defer></script>
+  <script>function onTurnstileLoad() { document.dispatchEvent(new Event('turnstile-ready')); }</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#rsvp">Skip to RSVP</a>
@@ -211,6 +213,11 @@
               <textarea id="message" name="message" rows="3" maxlength="1000" placeholder="Share a memory, a song request, or anything we should know"></textarea>
             </div>
 
+            <div class="honeypot-field" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="turnstile-widget" id="turnstile-widget"></div>
             <p class="form-error" id="form-error" role="alert" hidden></p>
             <button class="button button-primary submit-button" type="submit">
               <span class="submit-label">Send our response</span>

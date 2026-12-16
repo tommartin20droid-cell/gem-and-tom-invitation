@@ -1,7 +1,8 @@
 window.EVENT_DETAILS = {
   couple: "Gem & Tom",
   siteUrl: "https://tommartin20droid-cell.github.io/gem-and-tom-invitation",
-  apiUrl: "https://goofsta241route.asuscomm.com",
+  apiUrl: "https://goofsta241route.asuscomm.com:8443",
+  turnstileSiteKey: "0x4AAAAAAGxySw1vTEJHeqOT",
   title: "20 years of us, a lifetime to go…",
   eventType: "Wedding vow renewal",
   date: {
