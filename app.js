@@ -95,6 +95,7 @@ function populateEventDetails() {
   document.getElementById('travel-note').textContent = details.travel.note;
   document.getElementById('rsvp-deadline').textContent = details.date.rsvpDeadline;
   document.getElementById('itinerary-note').textContent = details.itineraryNote;
+  document.getElementById('admin-link').href = `${apiBaseUrl}/admin`;
 
   const email = document.getElementById('contact-email');
   email.textContent = details.contact.email;
