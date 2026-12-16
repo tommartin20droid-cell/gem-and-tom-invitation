@@ -8,9 +8,9 @@
   <title>Gem & Tom — Tuscany, 28 August 2027</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/tuscan-garden.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=20261216">
-  <script src="event-details.js?v=20261216" defer></script>
-  <script src="app.js?v=20261216" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261216-2">
+  <script src="event-details.js?v=20261216-2" defer></script>
+  <script src="app.js?v=20261216-2" defer></script>
   <script>function onTurnstileLoad() { document.dispatchEvent(new Event('turnstile-ready')); }</script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" defer></script>
 </head>
@@ -121,11 +121,21 @@
     <section class="itinerary section" id="itinerary" aria-labelledby="itinerary-title">
       <div class="section-inner itinerary-inner">
         <div class="section-heading">
-          <p class="eyebrow">The celebration</p>
-          <h2 id="itinerary-title">Our day together</h2>
-          <p>A full Tuscan day of food, music and memories. Timings are approximate and may shift a little as we celebrate.</p>
+          <p class="eyebrow">The celebration weekend</p>
+          <h2 id="itinerary-title">Two days together</h2>
+          <p>A weekend of Tuscan food, music and memories. Timings are approximate and may shift a little as we celebrate.</p>
         </div>
-        <div class="timeline" id="itinerary-list"></div>
+        <div class="weekend-schedule">
+          <section class="weekend-day" aria-labelledby="welcome-evening-title">
+            <p class="eyebrow" id="welcome-evening-date">Friday 27th August 2027</p>
+            <h3 class="weekend-title" id="welcome-evening-title">Welcome BBQ, drinks & pub quiz</h3>
+            <div class="timeline" id="welcome-itinerary-list"></div>
+          </section>
+          <section class="weekend-day" aria-label="Saturday 28th August 2027">
+            <p class="eyebrow">Saturday 28th August 2027 · Vow renewal</p>
+            <div class="timeline" id="itinerary-list"></div>
+          </section>
+        </div>
         <p class="itinerary-note" id="itinerary-note"></p>
       </div>
     </section>

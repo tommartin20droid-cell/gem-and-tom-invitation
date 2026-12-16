@@ -63,14 +63,20 @@ function populateEventDetails() {
     travelCards.append(card);
   });
 
-  const itinerary = document.getElementById('itinerary-list');
-  details.itinerary.forEach(item => {
-    const row = element('article', 'timeline-item');
-    const copy = element('div');
-    copy.append(element('h3', '', item.title), element('p', '', item.description));
-    row.append(element('span', 'timeline-time', item.time), copy);
-    itinerary.append(row);
-  });
+  function renderTimeline(containerId, items) {
+    const timeline = document.getElementById(containerId);
+    items.forEach(item => {
+      const row = element('article', 'timeline-item');
+      const copy = element('div');
+      copy.append(element('h3', '', item.title), element('p', '', item.description));
+      row.append(element('span', 'timeline-time', item.time), copy);
+      timeline.append(row);
+    });
+  }
+  document.getElementById('welcome-evening-date').textContent = details.welcomeEvening.date;
+  document.getElementById('welcome-evening-title').textContent = details.welcomeEvening.title;
+  renderTimeline('welcome-itinerary-list', details.welcomeEvening.events);
+  renderTimeline('itinerary-list', details.itinerary);
 }
 
 function setupRsvp() {
