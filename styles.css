@@ -491,3 +491,17 @@ footer a { color: #d8d9c4; font-family: var(--sans); font-size: 11px; letter-spa
   .venue-photo-featured { grid-column: auto; aspect-ratio: 4 / 3; }
   .venue-photo figcaption { padding: 40px 18px 15px; font-size: 10px; }
 }
+
+.honeypot-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.turnstile-widget {
+  min-height: 65px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.turnstile-widget iframe { max-width: 100%; }

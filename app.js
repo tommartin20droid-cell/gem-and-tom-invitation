@@ -82,6 +82,19 @@ function setupRsvp() {
   const submit = form.querySelector('button[type="submit"]');
   const submitLabel = submit.querySelector('.submit-label');
   const submitLoading = submit.querySelector('.submit-loading');
+  let formStartedAt = Date.now();
+  let turnstileWidgetId = null;
+
+  function renderTurnstile() {
+    if (turnstileWidgetId !== null || !window.turnstile) return;
+    turnstileWidgetId = window.turnstile.render('#turnstile-widget', {
+      sitekey: details.turnstileSiteKey,
+      theme: 'light',
+      action: 'rsvp'
+    });
+  }
+  document.addEventListener('turnstile-ready', renderTurnstile);
+  renderTurnstile();
 
   function selectedAttendance() {
     return form.querySelector('input[name="attending"]:checked')?.value;
@@ -115,6 +128,14 @@ function setupRsvp() {
       return;
     }
 
+    const turnstileToken = turnstileWidgetId !== null
+      ? window.turnstile.getResponse(turnstileWidgetId)
+      : '';
+    if (!turnstileToken) {
+      showError('Please complete the anti-spam check before sending your response.');
+      return;
+    }
+
     const data = new FormData(form);
     const payload = {
       guestName: data.get('guestName'),
@@ -124,7 +145,10 @@ function setupRsvp() {
       dietary: data.get('dietary'),
       email: data.get('email'),
       phone: data.get('phone'),
-      message: data.get('message')
+      message: data.get('message'),
+      website: data.get('website'),
+      formStartedAt,
+      turnstileToken
     };
 
     submit.disabled = true;
@@ -156,11 +180,13 @@ function setupRsvp() {
       submit.disabled = false;
       submitLabel.hidden = false;
       submitLoading.hidden = true;
+      if (turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
     }
   });
 
   document.getElementById('edit-response').addEventListener('click', () => {
     form.reset();
+    formStartedAt = Date.now();
     attendingFields.hidden = true;
     partySize.required = false;
     errorBox.hidden = true;
