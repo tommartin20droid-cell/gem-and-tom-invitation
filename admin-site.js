@@ -64,6 +64,21 @@ function layout(title, content) {
     .logout-form button { color:#f7f0df; background:transparent; border-color:#98a386; }
     .small-print { margin-top:22px; color:var(--muted); font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif; font-size:11px; }
     .site-link { color:var(--forest); }
+    .notice { padding:14px 18px; color:var(--forest); background:#e7eddf; border-left:3px solid var(--olive); }
+    .email-panel { margin:0 0 28px; background:#fffdf7; border:1px solid var(--line); }
+    .email-panel summary { padding:20px 22px; color:var(--forest); background:#ece5d5; font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif; font-size:13px; font-weight:600; cursor:pointer; }
+    .email-form { padding:10px 24px 25px; }
+    .email-grid { display:grid; grid-template-columns:1fr 1fr; gap:25px; }
+    fieldset { margin:18px 0; padding:0; border:0; }
+    legend { margin-bottom:8px; color:var(--forest); font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif; font-size:12px; font-weight:600; }
+    .choice { display:block; margin:9px 0; font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif; font-size:12px; font-weight:400; }
+    .choice input,.guest-choice input { width:auto; min-height:0; margin-right:8px; }
+    select,textarea { width:100%; padding:12px; color:var(--ink); background:white; border:1px solid #cfc5b2; font:14px "Avenir Next",Avenir,"Segoe UI",sans-serif; }
+    textarea { resize:vertical; }
+    .recipient-checkboxes { max-height:290px; padding:14px 16px; overflow-y:auto; border:1px solid var(--line); }
+    .guest-choice { display:grid; grid-template-columns:1fr auto; gap:5px; padding:7px 0; font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif; font-size:11px; }
+    .guest-choice small { color:var(--muted); }
+    @media (max-width:700px) { .email-grid { grid-template-columns:1fr; gap:0; } }
     @media (max-width:900px) { .summary { grid-template-columns:1fr 1fr; } }
     @media (max-width:700px) {
       main { padding:30px 18px 50px; }
@@ -120,7 +135,49 @@ function formatDate(value) {
   }).format(date);
 }
 
-function dashboard(responses, csrf) {
+function emailForm(responses, csrf) {
+  const recipients = responses.filter(response => response.email);
+  const attendingCount = recipients.filter(response => response.attending).length;
+  const checkboxes = recipients.map(response => `
+    <label class="guest-choice"><input type="checkbox" name="recipientIds" value="${escapeHtml(response.id)}">
+      <span>${escapeHtml(response.guestName)} · ${escapeHtml(response.email)}</span>
+      <small>${response.attending ? 'Attending' : 'Declined'}</small>
+    </label>`).join('');
+  return `<details class="email-panel">
+    <summary>Email registered guests</summary>
+    <form method="post" action="/admin/email" class="email-form">
+      <input type="hidden" name="csrf" value="${escapeHtml(csrf)}">
+      <div class="email-grid">
+        <fieldset>
+          <legend>Recipients</legend>
+          <label class="choice"><input type="radio" name="recipientMode" value="attending" checked> Attending guests with email addresses (${attendingCount})</label>
+          <label class="choice"><input type="radio" name="recipientMode" value="all"> All respondents with email addresses (${recipients.length})</label>
+          <label class="choice"><input type="radio" name="recipientMode" value="selected"> Only selected guests</label>
+        </fieldset>
+        <fieldset>
+          <legend>Message type</legend>
+          <select name="template">
+            <option value="custom">Custom message</option>
+            <option value="itinerary">Itinerary update, with a link to the latest schedule</option>
+          </select>
+        </fieldset>
+      </div>
+      <fieldset class="recipient-checkboxes">
+        <legend>Or choose individual guests</legend>
+        <p class="muted">Used only when “Only selected guests” is selected.</p>
+        ${checkboxes || '<p class="muted">No guest email addresses are available yet.</p>'}
+      </fieldset>
+      <label for="email-subject">Subject</label>
+      <input id="email-subject" name="subject" type="text" required maxlength="200" value="A message from Gem & Tom">
+      <label for="email-message">Message</label>
+      <textarea id="email-message" name="message" rows="6" required maxlength="10000">We’ve updated our celebration itinerary and would love you to take a look.</textarea>
+      <p class="muted">Each recipient receives an individual email. Guest addresses are never shared with other recipients.</p>
+      <button type="submit">Send emails</button>
+    </form>
+  </details>`;
+}
+
+function dashboard(responses, csrf, emailStatus = '') {
   const attending = responses.filter(response => response.attending);
   const attendees = attending.reduce((total, response) => total + response.partySize, 0);
   const rows = responses.map(response => `
@@ -140,6 +197,7 @@ function dashboard(responses, csrf) {
     <p class="eyebrow">Gem & Tom · 28 August 2027</p>
     <h1>Guest responses</h1>
     <p class="muted">All RSVP submissions, with the most recent responses last.</p>
+    ${emailStatus ? `<p class="notice" role="status">${escapeHtml(emailStatus)}</p>` : ''}
     <section class="summary" aria-label="Response summary">
       <div class="summary-card"><strong>${responses.length}</strong><span>Total responses</span></div>
       <div class="summary-card"><strong>${attending.length}</strong><span>Accepted</span></div>
@@ -150,6 +208,7 @@ function dashboard(responses, csrf) {
       <p class="muted">Maximum 6 people per response.</p>
       <a class="button" href="/api/admin/rsvps.csv" download>Download CSV</a>
     </div>
+    ${emailForm(responses, csrf)}
     <div class="table-wrap">
       ${responses.length ? `<table>
         <thead><tr><th>Guest</th><th>Attendance</th><th>Party</th><th>Other guests</th><th>Email</th><th>Phone</th><th>Dietary</th><th>Message</th><th>Received</th></tr></thead>
@@ -160,9 +219,10 @@ function dashboard(responses, csrf) {
   ).replace('__CSRF__', escapeHtml(csrf));
 }
 
-function createAdminSite({ username, passwordHash, clientIp }) {
+function createAdminSite({ username, passwordHash, clientIp, emailService }) {
   const sessions = new Map();
   const loginAttempts = new Map();
+  const emailBatches = new Map();
 
   function sendHtml(res, status, html) {
     res.writeHead(status, {
@@ -249,7 +309,7 @@ function createAdminSite({ username, passwordHash, clientIp }) {
   }
 
   function handle(req, res, url, getResponses) {
-    if (!['/admin', '/admin/login', '/admin/logout'].includes(url.pathname)) return false;
+    if (!['/admin', '/admin/login', '/admin/logout', '/admin/email'].includes(url.pathname)) return false;
     const session = hasSession(req);
 
     if (url.pathname === '/admin/logout') {
@@ -287,6 +347,42 @@ function createAdminSite({ username, passwordHash, clientIp }) {
         });
         redirect(res, '/admin', newCookie(token));
       }).catch(() => sendHtml(res, 400, loginPage('The request could not be processed.')));
+    }
+
+    if (url.pathname === '/admin/email') {
+      if (!session) return redirect(res, '/admin/login');
+      if (req.method !== 'POST') return sendHtml(res, 405, dashboard(getResponses(), session.csrf, 'Please use the email form to send messages.'));
+      const now = Date.now();
+      const attempts = (emailBatches.get(clientIp(req)) || []).filter(timestamp => now - timestamp < 60 * 60 * 1000);
+      if (attempts.length >= 10) return sendHtml(res, 429, dashboard(getResponses(), session.csrf, 'Email batch limit reached. Please wait an hour before sending more.'));
+      return readForm(req).then(async parameters => {
+        if (parameters.get('csrf') !== session.csrf) {
+          return sendHtml(res, 403, dashboard(getResponses(), session.csrf, 'Your session expired. Please sign in again.'));
+        }
+        const subject = String(parameters.get('subject') || '').replace(/[\r\n]+/g, ' ').trim();
+        const message = String(parameters.get('message') || '').trim();
+        const template = parameters.get('template') === 'itinerary' ? 'itinerary' : 'custom';
+        const recipientMode = ['attending', 'all', 'selected'].includes(parameters.get('recipientMode'))
+          ? parameters.get('recipientMode') : 'attending';
+        if (!subject || subject.length > 200 || !message || message.length > 10000) {
+          return sendHtml(res, 400, dashboard(getResponses(), session.csrf, 'Please provide a subject of up to 200 characters and a message of up to 10,000 characters.'));
+        }
+        attempts.push(now);
+        emailBatches.set(clientIp(req), attempts);
+        const result = await emailService.sendGuestEmails({
+          responses: getResponses(),
+          mode: recipientMode,
+          recipientIds: parameters.getAll('recipientIds'),
+          subject,
+          message,
+          template
+        });
+        if (result.error) {
+          return sendHtml(res, result.configured ? 400 : 503, dashboard(getResponses(), session.csrf, result.error));
+        }
+        const status = `Email delivery complete: ${result.sent} sent, ${result.failed} failed.`;
+        return sendHtml(res, 200, dashboard(getResponses(), session.csrf, status));
+      }).catch(() => sendHtml(res, 400, dashboard(getResponses(), session.csrf, 'The email request could not be processed. Please try again.')));
     }
 
     if (url.pathname === '/admin') {

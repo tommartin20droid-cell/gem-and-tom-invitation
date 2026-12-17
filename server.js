@@ -5,6 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
 const { createAdminSite } = require('./admin-site');
+const { createEmailService } = require('./email-service');
 
 const PORT = Number(process.env.PORT || 3000);
 const BIND_HOST = process.env.BIND_HOST || '127.0.0.1';
@@ -199,7 +200,8 @@ function clientIp(req) {
 const adminSite = createAdminSite({
   username: process.env.ADMIN_USERNAME || 'admin',
   passwordHash: process.env.ADMIN_PASSWORD_HASH || '',
-  clientIp
+  clientIp,
+  emailService: createEmailService()
 });
 
 function withinRateLimit(req) {

@@ -6,4 +6,5 @@ data/rsvps.sqlite-shm
 data/rsvps.sqlite-wal
 .env
 private/
+node_modules/
 .DS_Store
